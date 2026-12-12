@@ -27,7 +27,7 @@ This is the third brain for the same dog, next to the Arduino and BBC micro:bit 
 **▶ Watch the 3D animation:** [Images/dog_animation.mp4](Images/dog_animation.mp4). It starts with the
 electronics kit, puts the dog together, then shows the trot with a wagging tail, turning, the walk gait, sit,
 give paw, play bow, dance, push-ups, look around, lie down, auto avoid and follow me. The legs, head and tail
-are driven by a copy of the robot program. (It was made for the micro:bit edition; the ESP32 dog is 14 mm taller in the body but moves the same way.)
+are driven by a copy of the ESP32 program, so it moves exactly as the real dog does.
 
 | Folder | What's inside |
 |---|---|

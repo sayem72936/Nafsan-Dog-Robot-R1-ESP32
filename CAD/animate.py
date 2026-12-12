@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NAFSAN DOG R1 - 3D animation video (assembly, walking, tricks, auto avoid, follow me).
 
-The legs, head and tail are driven by a line-by-line Python copy of MakeCode/robot.ts (same gaits,
+The legs, head and tail are driven by a line-by-line Python copy of the ESP32 sketch (Firmware/NafsanDog_ESP32/NafsanDog_ESP32.ino) (same gaits,
 same trick key frames, same inverse kinematics and joint limits, same 50 Hz tick), so the video
 shows what the real dog does. The body is placed on the floor by keeping the feet that touch the
 ground where they are (no foot sliding), and tilts when the dog sits, bows or gives its paw.
@@ -33,7 +33,7 @@ RS = 1.5                               # render at 1.5 x size, then scale down (
 OUT_MP4 = os.path.join(g.IMG_DIR, "dog_animation.mp4")
 OUT_GIF = os.path.join(g.IMG_DIR, "dog_animation_preview.gif")
 FRAMES = os.path.join(g.HERE, "_frames")
-SKETCH = os.path.join(g.ROOT, "MakeCode", "robot.ts")
+SKETCH = os.path.join(g.ROOT, "Firmware", "NafsanDog_ESP32", "NafsanDog_ESP32.ino")
 BG_TOP, BG_BOT = np.array([226, 233, 242.0]), np.array([246, 248, 251.0])
 TILE = 100.0
 TILE_A, TILE_B = (212, 218, 226), (236, 238, 242)
@@ -53,8 +53,8 @@ def sketch_consts():
         return float(re.search(rf"\b{name}\s*=\s*(-?[\d.]+)", txt).group(1))
     frames = {}
     for name in ("SIT", "LIE", "PAW", "BOW", "DANCE", "HAPPY", "LOOK", "PUSHUPS"):
-        body = re.search(r"const " + name + r" = \[(.*?)\n\]", txt, re.S).group(1)
-        rows = [[float(v) for v in r.split(",")] for r in re.findall(r"\[([^\[\]]*)\]", body)]
+        body = re.search(r"const Frame " + name + r"\[\] = \{(.*?)\n\};", txt, re.S).group(1)
+        rows = [[float(v) for v in r.split(",")] for r in re.findall(r"\{([^{}]*)\}", body)]
         frames[name] = [(r[0:4], r[4:8], r[8], int(r[9]), int(r[10])) for r in rows]
     return f, frames
 
